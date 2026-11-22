@@ -16,7 +16,7 @@ import java.util.Objects;
  * Implement this class to add a new subcommand to {@code /fpk}.
  * Don't forget to register it in {@link FPKMainCommand}'s constructor!
  */
-public abstract class FPKSubCommand {
+public abstract class FPKSubCommand implements Comparable<FPKSubCommand> {
     public final String name;
     public final String helpMessage;
     public final KeyBinding keybind;
@@ -110,6 +110,11 @@ public abstract class FPKSubCommand {
      * @throws CommandException     When a generic error occurs in the command. The exception message will be shown in chat, without additional formatting
      */
     protected abstract void internalRun(String[] args) throws CommandException;
+
+    @Override
+    public int compareTo(FPKSubCommand o) {
+        return name.compareTo(o.name);
+    }
 
     @Override
     public boolean equals(Object o) {

@@ -10,7 +10,6 @@ import net.minecraft.util.BlockPos;
 
 import java.util.Arrays;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -40,7 +39,7 @@ public class FPKMainCommand extends CommandBase {
                 new ClearPBCommand(),
                 new ClearLBCommand()
         };
-        Arrays.sort(subCommands, Comparator.comparing(c -> c.name));
+        Arrays.sort(subCommands);
 
         Map<String, FPKSubCommand> subCommandMap = new LinkedHashMap<>();
         for (FPKSubCommand subCommand : subCommands) {
