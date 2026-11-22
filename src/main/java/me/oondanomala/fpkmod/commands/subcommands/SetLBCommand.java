@@ -31,20 +31,20 @@ public class SetLBCommand extends FPKSubCommand {
 
     @Override
     protected void internalRun(String[] args) throws CommandException {
-        TargetType targetType = TargetType.TARGET;
+        TargetType targetType = TargetType.LOOK;
         LandMode landMode = LandMode.LAND;
         LandAxis axis = LandAxis.BOTH;
         boolean box = false;
-
         int argIndex = 0;
-        if (args.length > 0) {
+
+        if (args.length > argIndex) {
             if (args[argIndex].equals("target")) {
                 // targetType is already TARGET, no need to do anything.
                 argIndex++;
             } else if (args[argIndex].equals("below") || args[argIndex].equals("b")) {
                 targetType = TargetType.BELOW;
                 argIndex++;
-            } else if (args.length >= 3 && CommandUtil.isValidBlockPos(args, argIndex)) {
+            } else if (args.length > argIndex + 2 && CommandUtil.isValidBlockPos(args, argIndex)) {
                 targetType = TargetType.COORDS;
                 argIndex += 3;
             }
@@ -53,7 +53,8 @@ public class SetLBCommand extends FPKSubCommand {
         boolean setLandMode = false;
         boolean setBox = false;
         boolean setAxis = false;
-        for (String arg : Arrays.copyOfRange(args, argIndex, args.length)) {
+        for (int i = argIndex; i < args.length; i++) {
+            String arg = args[i];
             if (arg.equals("land") && !setLandMode) {
                 // landMode is already LAND, no need to do anything
                 setLandMode = true;
@@ -84,7 +85,7 @@ public class SetLBCommand extends FPKSubCommand {
             }
         }
 
-        BlockPos pos = getLandingBlockPos(targetType, args);
+        BlockPos pos = getTargetBlock(targetType, args);
 
         // TODO: Add an option to try to guess landing modes? e.g. setlb box on ladder, assume enter; setlb box on slime, assume hit.
         // Force LandMode to be ENTER and box mode for vines, since nothing else makes sense for them
@@ -99,38 +100,38 @@ public class SetLBCommand extends FPKSubCommand {
         TextUtil.showChatMessage("Set landing block.");
     }
 
-    private BlockPos getLandingBlockPos(TargetType targetType, String[] coordArgs) throws CommandException {
+    private BlockPos getTargetBlock(TargetType targetType, String[] coordArgs) throws CommandException {
         EntityPlayer player = Minecraft.getMinecraft().thePlayer;
-        BlockPos pos;
-
-        switch (targetType) {
-            case TARGET:
-                MovingObjectPosition position = player.rayTrace(20, 1);
-                if (position.typeOfHit != MovingObjectPosition.MovingObjectType.BLOCK || !canLandOnBlock(position.getBlockPos())) {
+        return switch (targetType) {
+            case LOOK -> {
+                MovingObjectPosition pos = player.rayTrace(20, 1);
+                if (pos.typeOfHit != MovingObjectPosition.MovingObjectType.BLOCK || !isBlockValid(pos.getBlockPos())) {
                     throw new CommandException("You must be looking at a solid block.");
                 }
-                return position.getBlockPos();
-            case BELOW:
+                yield pos.getBlockPos();
+            }
+            case BELOW -> {
                 if (player.onGround) {
-                    pos = new BlockPos(player.posX, Math.nextDown(player.posY), player.posZ);
-                    if (canLandOnBlock(pos)) {
-                        return pos;
+                    BlockPos pos = new BlockPos(player.posX, Math.nextDown(player.posY), player.posZ);
+                    if (isBlockValid(pos)) {
+                        yield pos;
                     }
                     pos = new BlockPos(player.posX, player.posY - 0.55, player.posZ);
-                    if (canLandOnBlock(pos)) {
-                        return pos;
+                    if (isBlockValid(pos)) {
+                        yield pos;
                     }
                 }
                 throw new CommandException("You must be standing on a solid block.");
-            case COORDS:
-                pos = CommandUtil.parseBlockPos(coordArgs, 0);
-                if (!canLandOnBlock(pos)) throw new CommandException("You must specify a solid block.");
-                return pos;
-        }
-        throw new IllegalStateException();
+            }
+            case COORDS -> {
+                BlockPos pos = CommandUtil.parseBlockPos(coordArgs, 0);
+                if (!isBlockValid(pos)) throw new CommandException("You must specify a solid block.");
+                yield pos;
+            }
+        };
     }
 
-    private boolean canLandOnBlock(BlockPos pos) {
+    private boolean isBlockValid(BlockPos pos) {
         World world = Minecraft.getMinecraft().theWorld;
         IBlockState blockState = world.getBlockState(pos);
         Block block = blockState.getBlock();
@@ -197,7 +198,7 @@ public class SetLBCommand extends FPKSubCommand {
     }
 
     private enum TargetType {
-        TARGET,
+        LOOK,
         BELOW,
         COORDS
     }
