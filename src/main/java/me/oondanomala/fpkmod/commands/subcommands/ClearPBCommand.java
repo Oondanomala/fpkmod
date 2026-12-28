@@ -4,7 +4,7 @@ import me.oondanomala.fpkmod.commands.FPKSubCommand;
 import me.oondanomala.fpkmod.landingblock.LBManager;
 import me.oondanomala.fpkmod.landingblock.LandingBlock;
 import me.oondanomala.fpkmod.util.TextUtil;
-import net.minecraft.command.CommandException;
+import me.oondanomala.fpkmod.util.CommandUtil.CommandException;
 
 public class ClearPBCommand extends FPKSubCommand {
     public ClearPBCommand() {

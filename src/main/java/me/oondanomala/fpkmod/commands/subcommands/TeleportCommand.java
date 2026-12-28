@@ -2,11 +2,11 @@ package me.oondanomala.fpkmod.commands.subcommands;
 
 import me.oondanomala.fpkmod.commands.FPKSubCommand;
 import me.oondanomala.fpkmod.util.CommandUtil;
+import me.oondanomala.fpkmod.util.CommandUtil.CommandException;
+import me.oondanomala.fpkmod.util.CommandUtil.CommandSyntaxException;
 import me.oondanomala.fpkmod.util.TextUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
-import net.minecraft.command.CommandException;
-import net.minecraft.command.SyntaxErrorException;
 import net.minecraft.entity.player.EntityPlayer;
 
 import java.util.Arrays;
@@ -39,7 +39,7 @@ public class TeleportCommand extends FPKSubCommand {
         }
 
         if (args.length < 3 || args.length > 5 || !Arrays.stream(args).allMatch(CommandUtil::isValidDouble)) {
-            throw new SyntaxErrorException();
+            throw new CommandSyntaxException();
         }
 
         // The vanilla /tp implementation turns 1 into 1.5, but some servers differ.

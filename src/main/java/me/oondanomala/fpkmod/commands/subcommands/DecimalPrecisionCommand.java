@@ -3,9 +3,9 @@ package me.oondanomala.fpkmod.commands.subcommands;
 import me.oondanomala.fpkmod.FPKMod;
 import me.oondanomala.fpkmod.commands.FPKSubCommand;
 import me.oondanomala.fpkmod.util.CommandUtil;
+import me.oondanomala.fpkmod.util.CommandUtil.CommandException;
+import me.oondanomala.fpkmod.util.CommandUtil.CommandSyntaxException;
 import me.oondanomala.fpkmod.util.TextUtil;
-import net.minecraft.command.CommandException;
-import net.minecraft.command.SyntaxErrorException;
 
 public class DecimalPrecisionCommand extends FPKSubCommand {
     public DecimalPrecisionCommand() {
@@ -15,7 +15,7 @@ public class DecimalPrecisionCommand extends FPKSubCommand {
     @Override
     public void internalRun(String[] args) throws CommandException {
         if (args.length != 1) {
-            throw new SyntaxErrorException();
+            throw new CommandSyntaxException();
         }
 
         int decimals = CommandUtil.parseInt(args[0]);

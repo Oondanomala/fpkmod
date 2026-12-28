@@ -4,11 +4,11 @@ import me.oondanomala.fpkmod.FPKMod;
 import me.oondanomala.fpkmod.commands.FPKSubCommand;
 import me.oondanomala.fpkmod.gui.TierFinderGUI;
 import me.oondanomala.fpkmod.util.CommandUtil;
+import me.oondanomala.fpkmod.util.CommandUtil.CommandSyntaxException;
 import me.oondanomala.fpkmod.util.GuiUtil;
 import me.oondanomala.fpkmod.util.TextUtil;
 import net.minecraft.client.Minecraft;
-import net.minecraft.command.CommandException;
-import net.minecraft.command.SyntaxErrorException;
+import me.oondanomala.fpkmod.util.CommandUtil.CommandException;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -54,7 +54,7 @@ public class TierFinderCommand extends FPKSubCommand {
                     tierFinderGUI.addBadStartingPos(posY);
                     TextUtil.showChatMessage("Added bad starting position " + TextUtil.formatDouble(posY) + '.');
                 }
-                default -> throw new SyntaxErrorException();
+                default -> throw new CommandSyntaxException();
             }
         }
     }

@@ -1,11 +1,11 @@
 package me.oondanomala.fpkmod.commands.subcommands;
 
 import me.oondanomala.fpkmod.commands.FPKSubCommand;
+import me.oondanomala.fpkmod.util.CommandUtil.CommandException;
+import me.oondanomala.fpkmod.util.CommandUtil.CommandSyntaxException;
 import me.oondanomala.fpkmod.util.TextUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.command.CommandException;
-import net.minecraft.command.SyntaxErrorException;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
@@ -26,7 +26,7 @@ public class CoordsCommand extends FPKSubCommand {
     @Override
     protected void internalRun(String[] args) throws CommandException {
         if (args.length != 1) {
-            throw new SyntaxErrorException();
+            throw new CommandSyntaxException();
         }
 
         EntityPlayer player = Minecraft.getMinecraft().thePlayer;
@@ -56,7 +56,7 @@ public class CoordsCommand extends FPKSubCommand {
                 TextUtil.showChatMessage("Cleared coordinates.");
                 return;
         }
-        throw new SyntaxErrorException();
+        throw new CommandSyntaxException();
     }
 
     @Override

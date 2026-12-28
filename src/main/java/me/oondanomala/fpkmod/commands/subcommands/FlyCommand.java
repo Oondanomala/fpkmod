@@ -3,7 +3,7 @@ package me.oondanomala.fpkmod.commands.subcommands;
 import me.oondanomala.fpkmod.commands.FPKSubCommand;
 import me.oondanomala.fpkmod.util.TextUtil;
 import net.minecraft.client.Minecraft;
-import net.minecraft.command.CommandException;
+import me.oondanomala.fpkmod.util.CommandUtil.CommandException;
 
 public class FlyCommand extends FPKSubCommand {
     public FlyCommand() {

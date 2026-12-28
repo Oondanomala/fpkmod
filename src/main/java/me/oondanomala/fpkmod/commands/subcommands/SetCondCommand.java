@@ -4,9 +4,9 @@ import me.oondanomala.fpkmod.commands.FPKSubCommand;
 import me.oondanomala.fpkmod.landingblock.LBManager;
 import me.oondanomala.fpkmod.landingblock.LandingBlock;
 import me.oondanomala.fpkmod.util.CommandUtil;
+import me.oondanomala.fpkmod.util.CommandUtil.CommandException;
+import me.oondanomala.fpkmod.util.CommandUtil.CommandSyntaxException;
 import me.oondanomala.fpkmod.util.TextUtil;
-import net.minecraft.command.CommandException;
-import net.minecraft.command.SyntaxErrorException;
 
 public class SetCondCommand extends FPKSubCommand {
     public SetCondCommand() {
@@ -17,7 +17,7 @@ public class SetCondCommand extends FPKSubCommand {
     protected void internalRun(String[] args) throws CommandException {
         // TODO: Multiple landing blocks
         if (args.length != 4) {
-            throw new SyntaxErrorException();
+            throw new CommandSyntaxException();
         }
         double minX = CommandUtil.parseDouble(args[0]);
         double maxX = CommandUtil.parseDouble(args[1]);

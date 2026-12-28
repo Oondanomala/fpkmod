@@ -4,7 +4,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.command.CommandBase;
 import net.minecraft.command.ICommand;
 import net.minecraft.command.NumberInvalidException;
-import net.minecraft.command.SyntaxErrorException;
 import net.minecraft.util.BlockPos;
 import net.minecraftforge.client.ClientCommandHandler;
 
@@ -14,48 +13,48 @@ public final class CommandUtil {
 
     /**
      * Equivalent to {@link Integer#parseInt(String)},
-     * but will throw a {@link SyntaxErrorException} instead of a {@link NumberFormatException}.
+     * but will throw a {@link CommandSyntaxException} instead of a {@link NumberFormatException}.
      *
      * @param number The string to parse
-     * @throws SyntaxErrorException If the given argument is not a valid integer.
+     * @throws CommandSyntaxException If the given argument is not a valid integer.
      */
-    public static int parseInt(String number) throws SyntaxErrorException {
+    public static int parseInt(String number) throws CommandSyntaxException {
         try {
             return Integer.parseInt(number);
         } catch (NumberFormatException e) {
-            throw new SyntaxErrorException();
+            throw new CommandSyntaxException();
         }
     }
 
     /**
      * Equivalent to {@link CommandBase#parseDouble(String)},
-     * but will throw a {@link SyntaxErrorException} instead of a {@link NumberInvalidException}.
+     * but will throw a {@link CommandSyntaxException} instead of a {@link NumberInvalidException}.
      *
      * @param number The string to parse
-     * @throws SyntaxErrorException If the given argument is not a valid double, or if said double isn't finite.
+     * @throws CommandSyntaxException If the given argument is not a valid double, or if said double isn't finite.
      */
-    public static double parseDouble(String number) throws SyntaxErrorException {
+    public static double parseDouble(String number) throws CommandSyntaxException {
         try {
             return CommandBase.parseDouble(number);
         } catch (NumberInvalidException e) {
-            throw new SyntaxErrorException();
+            throw new CommandSyntaxException();
         }
     }
 
     /**
      * Equivalent to {@link CommandBase#parseBlockPos(net.minecraft.command.ICommandSender, String[], int, boolean) CommandBase.parseBlockPos()},
-     * but will throw a {@link SyntaxErrorException} instead of a {@link NumberInvalidException}.
+     * but will throw a {@link CommandSyntaxException} instead of a {@link NumberInvalidException}.
      *
      * @param args       The array with the coordinates
      * @param startIndex At what index of {@code args} the coordinates should start
-     * @throws SyntaxErrorException           If the given arguments were not a valid {@link BlockPos}
-     * @throws ArrayIndexOutOfBoundsException if {@code startIndex + 3 > args.length}
+     * @throws CommandSyntaxException         If the given arguments were not a valid {@link BlockPos}
+     * @throws ArrayIndexOutOfBoundsException If {@code startIndex + 3 > args.length}
      */
-    public static BlockPos parseBlockPos(String[] args, int startIndex) throws SyntaxErrorException {
+    public static BlockPos parseBlockPos(String[] args, int startIndex) throws CommandSyntaxException {
         try {
             return CommandBase.parseBlockPos(Minecraft.getMinecraft().thePlayer, args, startIndex, true);
         } catch (NumberInvalidException e) {
-            throw new SyntaxErrorException();
+            throw new CommandSyntaxException();
         }
     }
 
@@ -99,5 +98,32 @@ public final class CommandUtil {
         for (ICommand command : commands) {
             ClientCommandHandler.instance.registerCommand(command);
         }
+    }
+
+    /**
+     * Thrown when a generic error is encountered when executing a command.
+     * The exception message will be displayed to the user.
+     * <p>
+     * Note: this exception is not intended for ordinary
+     * exception handling and does not save stack traces!
+     */
+    public static class CommandException extends Exception {
+        protected CommandException() {
+            this(null);
+        }
+
+        public CommandException(String message) {
+            super(message, null, false, false);
+        }
+    }
+
+    /**
+     * Thrown when the correct usage syntax of a command is not followed.
+     * The command syntax will be shown to the user.
+     * <p>
+     * Note: this exception is not intended for ordinary
+     * exception handling and does not save stack traces!
+     */
+    public static class CommandSyntaxException extends CommandException {
     }
 }

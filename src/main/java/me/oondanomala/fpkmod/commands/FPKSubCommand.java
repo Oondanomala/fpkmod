@@ -1,10 +1,10 @@
 package me.oondanomala.fpkmod.commands;
 
+import me.oondanomala.fpkmod.util.CommandUtil.CommandException;
+import me.oondanomala.fpkmod.util.CommandUtil.CommandSyntaxException;
 import me.oondanomala.fpkmod.util.KeyBindUtil;
 import me.oondanomala.fpkmod.util.TextUtil;
 import net.minecraft.client.settings.KeyBinding;
-import net.minecraft.command.CommandException;
-import net.minecraft.command.SyntaxErrorException;
 import net.minecraft.util.EnumChatFormatting;
 import org.lwjgl.input.Keyboard;
 
@@ -53,7 +53,7 @@ public abstract class FPKSubCommand implements Comparable<FPKSubCommand> {
     /**
      * Runs the subcommand with the provided arguments.
      * <p>
-     * If the subcommand throws a {@link SyntaxErrorException},
+     * If the subcommand throws a {@link CommandSyntaxException},
      * then the command's {@link #getUsage() usage} will be shown to the user.
      * If it throws a {@link CommandException} then the exception message
      * will be shown instead.
@@ -63,7 +63,7 @@ public abstract class FPKSubCommand implements Comparable<FPKSubCommand> {
     public final void run(String[] args) {
         try {
             internalRun(args);
-        } catch (SyntaxErrorException e) {
+        } catch (CommandSyntaxException e) {
             TextUtil.showChatMessage(EnumChatFormatting.RED + "/fpk " + name + " " + getUsage());
         } catch (CommandException e) {
             TextUtil.showChatMessage(e.getMessage());
@@ -82,11 +82,12 @@ public abstract class FPKSubCommand implements Comparable<FPKSubCommand> {
     }
 
     /**
-     * Gets the subcommand usage. This is shown to the user when the subcommand throws a {@link SyntaxErrorException}.
+     * Gets the subcommand usage.
+     * This is shown to the user when the subcommand throws a {@link CommandSyntaxException}.
      *
      * @return The subcommand usage
      * @implSpec The default implementation always throws an {@link UnsupportedOperationException},
-     *           and <strong>must</strong> be overridden if the subcommand throws a {@link SyntaxErrorException}!
+     *           and <strong>must</strong> be overridden if the subcommand throws a {@link CommandSyntaxException}!
      */
     protected String getUsage() {
         throw new UnsupportedOperationException();
@@ -106,8 +107,10 @@ public abstract class FPKSubCommand implements Comparable<FPKSubCommand> {
      * Called when the subcommand is run.
      *
      * @param args The subcommand arguments
-     * @throws SyntaxErrorException When a syntax error occurs in the command. The {@link #getUsage() command usage} will be shown in chat, formatted appropriately
-     * @throws CommandException     When a generic error occurs in the command. The exception message will be shown in chat, without additional formatting
+     * @throws CommandSyntaxException When a syntax error occurs in the command.
+     *                                The {@link #getUsage() command usage} will be shown in chat, formatted appropriately
+     * @throws CommandException       When a generic error occurs in the command.
+     *                                The exception message will be shown in chat, without additional formatting
      */
     protected abstract void internalRun(String[] args) throws CommandException;
 

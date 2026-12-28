@@ -6,12 +6,12 @@ import me.oondanomala.fpkmod.landingblock.LandAxis;
 import me.oondanomala.fpkmod.landingblock.LandMode;
 import me.oondanomala.fpkmod.landingblock.LandingBlock;
 import me.oondanomala.fpkmod.util.CommandUtil;
+import me.oondanomala.fpkmod.util.CommandUtil.CommandException;
+import me.oondanomala.fpkmod.util.CommandUtil.CommandSyntaxException;
 import me.oondanomala.fpkmod.util.TextUtil;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.Minecraft;
-import net.minecraft.command.CommandException;
-import net.minecraft.command.SyntaxErrorException;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.BlockPos;
 import net.minecraft.util.MathHelper;
@@ -81,7 +81,7 @@ public class SetLBCommand extends FPKSubCommand {
                 axis = (absYaw > 45 && absYaw < 135) ? LandAxis.X : LandAxis.Z;
                 setAxis = true;
             } else {
-                throw new SyntaxErrorException();
+                throw new CommandSyntaxException();
             }
         }
 
